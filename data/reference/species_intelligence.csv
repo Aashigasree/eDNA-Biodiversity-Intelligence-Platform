@@ -1,0 +1,9 @@
+scientific_name,common_name,iucn_status,threat_category,is_invasive,is_threatened,is_rare,is_contaminant,description
+Panthera tigris,Bengal Tiger,EN - Endangered,Threatened,False,True,True,False,"Apex predator, indicator of healthy riverine forest ecosystem."
+Tor putitora,Golden Mahseer,EN - Endangered,Threatened,False,True,True,False,Flagship Himalayan freshwater fish threatened by dams and overfishing.
+Salmo trutta,Brown Trout,LC - Least Concern,Invasive,True,False,False,False,Highly invasive predatory fish introduced into native freshwater habitats.
+Lates calcarifer,Barramundi,LC - Least Concern,Native,False,False,False,False,Commercial euryhaline predatory fish common in river estuaries.
+Vibrio cholerae,Cholera Bacterium,Not Assessed,Pathogen/Contaminant,False,False,False,True,Waterborne pathogen; flag as potential public health threat or lab cross-contamination.
+Daphnia magna,Water Flea,LC - Least Concern,Bioindicator,False,False,False,False,Keystone zooplankton bioindicator of clean freshwater aquatic systems.
+Cyprinus carpio,Common Carp,VU - Vulnerable (Wild),Invasive,True,False,False,False,Invasive species causing sediment disturbance and habitat degradation.
+Rana temporaria,Common Frog,LC - Least Concern,Native,False,False,False,False,Amphibian indicator species sensitive to water quality changes.

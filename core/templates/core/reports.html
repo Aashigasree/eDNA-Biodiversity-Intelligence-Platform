@@ -1,0 +1,66 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Reports & Export Center | eDNA Biodiversity Intelligence Platform{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+            <i class="fa-solid fa-file-pdf text-teal-400"></i> Reports & Export Center
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">Generate publication-quality PDF reports and raw CSV dataset exports.</p>
+    </div>
+</div>
+
+<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-700">
+                <tr>
+                    <th class="py-3.5 px-4">Sample Name</th>
+                    <th class="py-3.5 px-4">Type</th>
+                    <th class="py-3.5 px-4">Location</th>
+                    <th class="py-3.5 px-4">Filtered Reads</th>
+                    <th class="py-3.5 px-4">Biodiversity Score</th>
+                    <th class="py-3.5 px-4 text-right">Download Formats</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+                {% for s in samples %}
+                <tr class="hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 px-4 font-bold text-white">
+                        <a href="{% url 'sample_detail' s.id %}" class="hover:text-teal-400 transition">{{ s.sample_name }}</a>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-teal-500/10 text-teal-300 border border-teal-500/30">
+                            {{ s.sample_type }}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-400">{{ s.location_name }}</td>
+                    <td class="py-3.5 px-4 font-mono">{{ s.filtered_sequence_count }} reads</td>
+                    <td class="py-3.5 px-4 font-mono font-bold text-emerald-400">
+                        {% if s.biodiversity %}
+                            {{ s.biodiversity.biodiversity_score|floatformat:1 }} / 100
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td class="py-3.5 px-4 text-right space-x-2">
+                        <a href="{% url 'download_pdf' s.id %}" class="px-3.5 py-1.5 rounded bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-pdf"></i> Download PDF
+                        </a>
+                        <a href="{% url 'download_csv' s.id %}" class="px-3.5 py-1.5 rounded bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-csv"></i> Export CSV
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="py-6 text-center text-slate-400">No samples available for report generation.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

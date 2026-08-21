@@ -1,0 +1,66 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Geospatial Map | eDNA Biodiversity Intelligence Platform{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+            <i class="fa-solid fa-map-location-dot text-teal-400"></i> Geospatial eDNA Biodiversity Map
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">Interactive Leaflet visualization of sampling stations, biodiversity indices, and regional threat clusters.</p>
+    </div>
+</div>
+
+<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-4 shadow-xl mb-6">
+    <div id="map" class="h-[600px] w-full rounded-lg border border-slate-700"></div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const mapData = {{ map_data_json|safe }};
+
+    // Default view centered on Northern India (Himalaya / Gangetic basin)
+    const map = L.map('map').setView([29.35, 77.85], 8);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+    }).addTo(map);
+
+    mapData.forEach(s => {
+        let color = '#0D9488'; // Teal
+        if (s.type === 'Negative Control') {
+            color = '#8B5CF6'; // Purple
+        } else if (s.threats > 0) {
+            color = '#F59E0B'; // Amber
+        } else if (s.score > 70) {
+            color = '#10B981'; // Emerald
+        }
+
+        const circle = L.circleMarker([s.lat, s.lng], {
+            color: color,
+            fillColor: color,
+            fillOpacity: 0.6,
+            radius: 12
+        }).addTo(map);
+
+        const popupContent = `
+            <div class="p-2 text-slate-900 font-sans text-xs">
+                <h3 class="font-bold text-sm text-slate-900 mb-1">${s.name}</h3>
+                <p class="text-slate-600 mb-1"><strong>Type:</strong> ${s.type}</p>
+                <p class="text-slate-600 mb-1"><strong>Location:</strong> ${s.location}</p>
+                <p class="text-slate-600 mb-1"><strong>Species Richness:</strong> ${s.richness} species</p>
+                <p class="text-slate-600 mb-1"><strong>Biodiversity Score:</strong> <span class="font-bold text-teal-700">${s.score.toFixed(1)} / 100</span></p>
+                <p class="text-slate-600"><strong>Threat Alerts:</strong> ${s.threats} active</p>
+                <div class="mt-2 pt-2 border-t border-slate-200">
+                    <a href="/samples/${s.id}/" style="color: #0D9488; font-weight: bold; text-decoration: underline;">View Full Analysis</a>
+                </div>
+            </div>
+        `;
+        circle.bindPopup(popupContent);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+taxon_id,scientific_name,common_name,rank,kingdom,phylum,class_name,order_name,family,genus
+NC_001700,Panthera tigris,Bengal Tiger,species,Metazoa,Chordata,Mammalia,Carnivora,Felidae,Panthera
+NC_023411,Tor putitora,Golden Mahseer,species,Metazoa,Chordata,Actinopterygii,Cypriniformes,Cyprinidae,Tor
+NC_011220,Salmo trutta,Brown Trout,species,Metazoa,Chordata,Actinopterygii,Salmoniformes,Salmonidae,Salmo
+NC_009845,Lates calcarifer,Barramundi,species,Metazoa,Chordata,Actinopterygii,Perciformes,Latidae,Lates
+NC_002505,Vibrio cholerae,Cholera Bacterium,species,Bacteria,Pseudomonadota,Gammaproteobacteria,Vibrionales,Vibrionaceae,Vibrio
+NC_026922,Daphnia magna,Water Flea,species,Metazoa,Arthropoda,Branchiopoda,Diplostraca,Daphniidae,Daphnia
+NC_018033,Cyprinus carpio,Common Carp,species,Metazoa,Chordata,Actinopterygii,Cypriniformes,Cyprinidae,Cyprinus
+NC_002781,Rana temporaria,Common Frog,species,Metazoa,Chordata,Amphibia,Anura,Ranidae,Rana

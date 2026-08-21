@@ -1,0 +1,4 @@
+sample_id,sample_name,sample_type,location_name,latitude,longitude,collection_date,notes
+SMP_001,Ganges Himalayan Headwater A,Water eDNA,Rishikesh Himalayan Basin,30.0869,78.2676,2026-08-15,High elevation pristine river sample with rich endemic aquatic fauna.
+SMP_002,Yamuna Floodplain Lake B,Sediment eDNA,Okhla Wetland Complex,28.6139,77.2090,2026-08-16,Peri-urban disturbed wetland showing agricultural runoff and invasive fish.
+SMP_003,Field Blank Control,Negative Control,Field Operations Base,30.0869,78.2676,2026-08-15,Negative control blank used to test for PCR reagent or cross-sample contamination.

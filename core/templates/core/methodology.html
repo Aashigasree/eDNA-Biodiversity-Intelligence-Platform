@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Methodology & Documentation | eDNA Biodiversity Intelligence Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8">
+    <div class="border-b border-slate-800 pb-4">
+        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+            <i class="fa-solid fa-book-bookmark text-teal-400"></i> Scientific Methodology & Technical Architecture
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">SIH25042 Problem Statement: Identifying Taxonomy and Assessing Biodiversity from eDNA Datasets.</p>
+    </div>
+
+    <!-- Section 1: Pipeline Overview -->
+    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl space-y-4">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-gears text-teal-400"></i> 1. Sequence QC & Validation Pipeline
+        </h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+            The platform ingests raw FASTA/FASTQ sequence files and computes an immutable <strong>SHA-256 cryptographic checksum</strong> to guarantee data integrity across processing steps. Sequence records are parsed using <strong>Biopython</strong> (`Bio.SeqIO`). Nucleotide character validation removes non-IUPAC reads, and quality filtering removes sequences shorter than 30 bp.
+        </p>
+    </div>
+
+    <!-- Section 2: K-mer & Taxonomic Assignment -->
+    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl space-y-4">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-sitemap text-cyan-400"></i> 2. K-mer Alignment & Taxonomic Identification
+        </h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+            Rather than relying on random matching, sequence similarity is computed using <strong>K-mer Cosine Vector Similarity</strong> (\(k=5\)) against a curated local database of 12S/16S mitochondrial barcoding sequences. Sequences meeting the <strong>\(\ge 75.0\%\) similarity cutoff</strong> are assigned to known taxa. Unmapped sequences are diverted to the <em>Unknown DNA Engine</em>.
+        </p>
+    </div>
+
+    <!-- Section 3: Explainable Confidence -->
+    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl space-y-4">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-calculator text-emerald-400"></i> 3. Evidence-Based Confidence & Maximum Defensible Rank
+        </h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+            Assignments are assigned an explainable confidence score combining four weighted evidence channels:
+        </p>
+        <div class="p-4 bg-slate-900/80 rounded-lg border border-slate-700 text-xs font-mono text-teal-300">
+            Confidence = (0.50 * Similarity) + (0.25 * Coverage) + (0.15 * AbundanceFactor) + (0.10 * RefQuality)
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+            The <strong>Maximum Defensible Rank</strong> ensures scientific conservatism:
+        </p>
+        <ul class="list-disc list-inside text-xs text-slate-300 space-y-1">
+            <li><strong>Confidence \(\ge 88\%\)</strong>: Defensible to <em>Species</em> rank.</li>
+            <li><strong>\(72\% \le \text{Confidence} < 88\%\)</strong>: Restricted to <em>Genus</em> rank.</li>
+            <li><strong>\(58\% \le \text{Confidence} < 72\%\)</strong>: Restricted to <em>Family</em> rank.</li>
+            <li><strong>Below \(58\%\)</strong>: Unclassified / Tagged as Unknown DNA.</li>
+        </ul>
+    </div>
+
+    <!-- Section 4: Ecological Biodiversity Metrics -->
+    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl space-y-4">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-leaf text-indigo-400"></i> 4. Ecological Biodiversity Metrics
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-3 bg-slate-900/60 rounded border border-slate-800">
+                <span class="font-bold text-white">Shannon Diversity Index (H')</span>
+                <p class="text-slate-400 text-[11px] mt-1">\(H' = -\sum p_i \ln p_i\) measuring community entropy.</p>
+            </div>
+            <div class="p-3 bg-slate-900/60 rounded border border-slate-800">
+                <span class="font-bold text-white">Simpson Diversity Index (1 - D)</span>
+                <p class="text-slate-400 text-[11px] mt-1">\(1 - D = 1 - \sum p_i^2\) measuring species dominance probability.</p>
+            </div>
+            <div class="p-3 bg-slate-900/60 rounded border border-slate-800">
+                <span class="font-bold text-white">Pielou's Evenness (J')</span>
+                <p class="text-slate-400 text-[11px] mt-1">\(J' = \frac{H'}{\ln S}\) measuring equitability of species abundance.</p>
+            </div>
+            <div class="p-3 bg-slate-900/60 rounded border border-slate-800">
+                <span class="font-bold text-white">Composite eDNA Score</span>
+                <p class="text-slate-400 text-[11px] mt-1">Normalized 0-100 integrated ecosystem health index.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

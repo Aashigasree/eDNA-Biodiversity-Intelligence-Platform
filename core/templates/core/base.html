@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}eDNA Biodiversity Intelligence Platform{% endblock %}</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#0B132B',
+                        },
+                        teal: {
+                            500: '#14B8A6',
+                            600: '#0D9488',
+                            700: '#0F766E',
+                        },
+                        cyan: {
+                            500: '#06B6D4',
+                            600: '#0891B2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Leaflet.js CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-navy-950 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="{% url 'dashboard' %}" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-teal-500/20">
+                        <i class="fa-solid to-dna fa-dna"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-teal-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent">eDNA Intelligence</span>
+                        <span class="block text-[10px] text-teal-400 font-semibold uppercase tracking-wider">SIH25042 Biodiversity Platform</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Global Synthetic Data Badge & Load Demo Action -->
+            <div class="flex items-center space-x-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30">
+                    <i class="fa-solid fa-flask text-amber-400"></i> SYNTHETIC DEMONSTRATION DATA
+                </span>
+
+                <a href="{% url 'load_demo_data' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-teal-500 to-cyan-600 hover:from-teal-600 hover:to-cyan-700 text-white font-semibold text-sm shadow-md shadow-teal-500/20 transition-all duration-200">
+                    <i class="fa-solid fa-arrows-rotate"></i> Load Demo Data
+                </a>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="bg-navy-900 border-t border-slate-800/80 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto flex space-x-1 overflow-x-auto py-2">
+                <a href="{% url 'dashboard' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'dashboard' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+                <a href="{% url 'samples_list' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'samples_list' or request.resolver_match.url_name == 'sample_detail' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-list-check"></i> Samples & QC
+                </a>
+                <a href="{% url 'upload' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'upload' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Upload / Analyze
+                </a>
+                <a href="{% url 'taxonomy' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'taxonomy' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-sitemap"></i> Taxonomy
+                </a>
+                <a href="{% url 'unknowns' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'unknowns' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-circle-question"></i> Unknown DNA
+                </a>
+                <a href="{% url 'biodiversity' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'biodiversity' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-leaf"></i> Biodiversity
+                </a>
+                <a href="{% url 'threats' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'threats' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-shield-virus"></i> Threats & QC
+                </a>
+                <a href="{% url 'map' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'map' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-map-location-dot"></i> Geospatial Map
+                </a>
+                <a href="{% url 'reports' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'reports' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-file-pdf"></i> Reports & Export
+                </a>
+                <a href="{% url 'methodology' %}" class="px-3 py-2 rounded-md text-xs font-medium transition-colors flex items-center gap-2 {% if request.resolver_match.url_name == 'methodology' %}bg-teal-600 text-white{% else %}text-slate-300 hover:bg-slate-800 hover:text-white{% endif %}">
+                    <i class="fa-solid fa-book-bookmark"></i> Methodology
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Flash Messages -->
+        {% if messages %}
+        <div class="mb-6 space-y-3">
+            {% for message in messages %}
+            <div class="p-4 rounded-xl text-sm font-medium flex items-center justify-between shadow-md border {% if message.tags == 'error' %}bg-rose-500/10 text-rose-300 border-rose-500/30{% else %}bg-teal-500/10 text-teal-300 border-teal-500/30{% endif %}">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid {% if message.tags == 'error' %}fa-circle-exclamation text-rose-400{% else %}fa-circle-check text-teal-400{% endif %} text-lg"></i>
+                    <span>{{ message }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-slate-800 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-dna text-teal-400"></i>
+                <span class="font-semibold text-slate-300">eDNA Biodiversity Intelligence Platform (SIH25042)</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <span>Biopython + Django + Scikit-Learn</span>
+                <span>Deterministic Scientific Engine</span>
+                <span class="text-amber-400 font-mono">SYNTHETIC DEMO DATA</span>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,85 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Unknown DNA Intelligence | eDNA Biodiversity Intelligence Platform{% endblock %}
+
+{% block content %}
+<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
+            <i class="fa-solid fa-circle-question text-amber-400"></i> Unknown DNA Intelligence Dashboard
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">Novel and unassigned eDNA sequences prioritized based on read abundance and evolutionary divergence.</p>
+    </div>
+</div>
+
+<!-- Priority Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+    <div class="bg-navy-800/80 border border-rose-500/40 rounded-xl p-5 shadow-lg">
+        <span class="text-xs font-semibold text-rose-400 uppercase">HIGH Priority Candidates</span>
+        <h3 class="text-3xl font-black text-white mt-1">{{ high_count }}</h3>
+        <p class="text-xs text-slate-400 mt-2">Abundant novel sequences or deep evolutionary divergence</p>
+    </div>
+
+    <div class="bg-navy-800/80 border border-amber-500/40 rounded-xl p-5 shadow-lg">
+        <span class="text-xs font-semibold text-amber-400 uppercase">MEDIUM Priority</span>
+        <h3 class="text-3xl font-black text-white mt-1">{{ med_count }}</h3>
+        <p class="text-xs text-slate-400 mt-2">Moderate read counts failing taxonomic threshold</p>
+    </div>
+
+    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-5 shadow-lg">
+        <span class="text-xs font-semibold text-slate-400 uppercase">LOW Priority</span>
+        <h3 class="text-3xl font-black text-white mt-1">{{ low_count }}</h3>
+        <p class="text-xs text-slate-400 mt-2">Trace singletons or near-cutoff reads</p>
+    </div>
+</div>
+
+<!-- Unknown Sequences Table -->
+<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-700">
+                <tr>
+                    <th class="py-3.5 px-4">Priority</th>
+                    <th class="py-3.5 px-4">Sample</th>
+                    <th class="py-3.5 px-4">Sequence Header</th>
+                    <th class="py-3.5 px-4">Length</th>
+                    <th class="py-3.5 px-4">GC %</th>
+                    <th class="py-3.5 px-4">Closest Reference Match</th>
+                    <th class="py-3.5 px-4">Similarity %</th>
+                    <th class="py-3.5 px-4">Abundance</th>
+                    <th class="py-3.5 px-4">Prioritization Rationale</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+                {% for u in unknowns %}
+                <tr class="hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider {% if u.priority == 'HIGH' %}bg-rose-500/20 text-rose-300 border border-rose-500/40{% elif u.priority == 'MEDIUM' %}bg-amber-500/20 text-amber-300 border border-amber-500/40{% else %}bg-slate-800 text-slate-400 border border-slate-700{% endif %}">
+                            {{ u.priority }}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-300 font-semibold">{{ u.sample.sample_name }}</td>
+                    <td class="py-3.5 px-4 font-mono text-amber-300 text-[11px]">{{ u.sequence_header }}</td>
+                    <td class="py-3.5 px-4 font-mono">{{ u.length }} bp</td>
+                    <td class="py-3.5 px-4 font-mono">{{ u.gc_content|floatformat:1 }}%</td>
+                    <td class="py-3.5 px-4 text-slate-300">
+                        {% if u.closest_taxon %}
+                            <span class="italic text-teal-300">{{ u.closest_taxon.scientific_name }}</span>
+                        {% else %}
+                            <span class="text-slate-500">None</span>
+                        {% endif %}
+                    </td>
+                    <td class="py-3.5 px-4 font-mono font-bold text-teal-400">{{ u.similarity_score|floatformat:1 }}%</td>
+                    <td class="py-3.5 px-4 font-mono font-bold text-cyan-400">{{ u.abundance }}</td>
+                    <td class="py-3.5 px-4 text-slate-300 text-[11px] max-w-xs">{{ u.priority_reason }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="py-6 text-center text-slate-400">No unknown DNA sequences found in database.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
