@@ -1,19 +1,17 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Geospatial Map | eDNA Biodiversity Intelligence Platform{% endblock %}
+{% block title %}Geospatial Map | eDNA Intelligence{% endblock %}
 
 {% block content %}
-<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
     <div>
-        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            <i class="fa-solid fa-map-location-dot text-teal-400"></i> Geospatial eDNA Biodiversity Map
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">Interactive Leaflet visualization of sampling stations, biodiversity indices, and regional threat clusters.</p>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Geospatial Sampling Observatory</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Geospatial distribution of sampling stations, biodiversity scores, and threat advisories.</p>
     </div>
 </div>
 
-<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-4 shadow-xl mb-6">
-    <div id="map" class="h-[600px] w-full rounded-lg border border-slate-700"></div>
+<div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm mb-6">
+    <div id="map" class="h-[600px] w-full rounded border border-slate-200"></div>
 </div>
 {% endblock %}
 
@@ -21,30 +19,29 @@
 <script>
     const mapData = {{ map_data_json|safe }};
 
-    // Default view centered on Northern India (Himalaya / Gangetic basin)
     const map = L.map('map').setView([29.35, 77.85], 8);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
         attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
         subdomains: 'abcd',
         maxZoom: 19
     }).addTo(map);
 
     mapData.forEach(s => {
-        let color = '#0D9488'; // Teal
+        let color = '#176B5B'; // Brand Green
         if (s.type === 'Negative Control') {
-            color = '#8B5CF6'; // Purple
+            color = '#6B21A8'; // Purple
         } else if (s.threats > 0) {
-            color = '#F59E0B'; // Amber
+            color = '#C05621'; // Amber
         } else if (s.score > 70) {
-            color = '#10B981'; // Emerald
+            color = '#2F855A'; // Emerald Green
         }
 
         const circle = L.circleMarker([s.lat, s.lng], {
             color: color,
             fillColor: color,
-            fillOpacity: 0.6,
-            radius: 12
+            fillOpacity: 0.7,
+            radius: 10
         }).addTo(map);
 
         const popupContent = `
@@ -53,10 +50,10 @@
                 <p class="text-slate-600 mb-1"><strong>Type:</strong> ${s.type}</p>
                 <p class="text-slate-600 mb-1"><strong>Location:</strong> ${s.location}</p>
                 <p class="text-slate-600 mb-1"><strong>Species Richness:</strong> ${s.richness} species</p>
-                <p class="text-slate-600 mb-1"><strong>Biodiversity Score:</strong> <span class="font-bold text-teal-700">${s.score.toFixed(1)} / 100</span></p>
+                <p class="text-slate-600 mb-1"><strong>Biodiversity Score:</strong> <span class="font-bold text-teal-800">${s.score.toFixed(1)} / 100</span></p>
                 <p class="text-slate-600"><strong>Threat Alerts:</strong> ${s.threats} active</p>
                 <div class="mt-2 pt-2 border-t border-slate-200">
-                    <a href="/samples/${s.id}/" style="color: #0D9488; font-weight: bold; text-decoration: underline;">View Full Analysis</a>
+                    <a href="/samples/${s.id}/" style="color: #176B5B; font-weight: bold; text-decoration: underline;">View Sample Analysis</a>
                 </div>
             </div>
         `;

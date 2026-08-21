@@ -1,62 +1,60 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Reports & Export Center | eDNA Biodiversity Intelligence Platform{% endblock %}
+{% block title %}Reports & Export Center | eDNA Intelligence{% endblock %}
 
 {% block content %}
-<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
     <div>
-        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            <i class="fa-solid fa-file-pdf text-teal-400"></i> Reports & Export Center
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">Generate publication-quality PDF reports and raw CSV dataset exports.</p>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Reports &amp; Export Center</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Generate publication-ready PDF reports and export raw eDNA analysis datasets as CSV.</p>
     </div>
 </div>
 
-<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl">
+<div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
     <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-700">
+        <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
                 <tr>
-                    <th class="py-3.5 px-4">Sample Name</th>
-                    <th class="py-3.5 px-4">Type</th>
-                    <th class="py-3.5 px-4">Location</th>
-                    <th class="py-3.5 px-4">Filtered Reads</th>
-                    <th class="py-3.5 px-4">Biodiversity Score</th>
-                    <th class="py-3.5 px-4 text-right">Download Formats</th>
+                    <th class="py-2.5 px-3 font-semibold">Sample Name</th>
+                    <th class="py-2.5 px-3 font-semibold">Type</th>
+                    <th class="py-2.5 px-3 font-semibold">Location</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Filtered Reads</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Biodiversity Score</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Download Options</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800">
+            <tbody class="divide-y divide-slate-100">
                 {% for s in samples %}
-                <tr class="hover:bg-slate-800/40 transition">
-                    <td class="py-3.5 px-4 font-bold text-white">
-                        <a href="{% url 'sample_detail' s.id %}" class="hover:text-teal-400 transition">{{ s.sample_name }}</a>
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-2.5 px-3 font-bold text-slate-900">
+                        <a href="{% url 'sample_detail' s.id %}" class="hover:text-brand-700 transition">{{ s.sample_name }}</a>
                     </td>
-                    <td class="py-3.5 px-4">
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-teal-500/10 text-teal-300 border border-teal-500/30">
+                    <td class="py-2.5 px-3">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
                             {{ s.sample_type }}
                         </span>
                     </td>
-                    <td class="py-3.5 px-4 text-slate-400">{{ s.location_name }}</td>
-                    <td class="py-3.5 px-4 font-mono">{{ s.filtered_sequence_count }} reads</td>
-                    <td class="py-3.5 px-4 font-mono font-bold text-emerald-400">
+                    <td class="py-2.5 px-3 text-slate-600">{{ s.location_name }}</td>
+                    <td class="py-2.5 px-3 text-right font-mono text-slate-900">{{ s.filtered_sequence_count }} reads</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-brand-700">
                         {% if s.biodiversity %}
                             {{ s.biodiversity.biodiversity_score|floatformat:1 }} / 100
                         {% else %}
                             N/A
                         {% endif %}
                     </td>
-                    <td class="py-3.5 px-4 text-right space-x-2">
-                        <a href="{% url 'download_pdf' s.id %}" class="px-3.5 py-1.5 rounded bg-teal-700 hover:bg-teal-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                    <td class="py-2.5 px-3 text-right space-x-1.5">
+                        <a href="{% url 'download_pdf' s.id %}" class="px-3 py-1 rounded bg-brand-700 hover:bg-brand-600 text-white text-xs font-medium inline-flex items-center gap-1 shadow-sm transition">
                             <i class="fa-solid fa-file-pdf"></i> Download PDF
                         </a>
-                        <a href="{% url 'download_csv' s.id %}" class="px-3.5 py-1.5 rounded bg-cyan-700 hover:bg-cyan-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                        <a href="{% url 'download_csv' s.id %}" class="px-3 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-medium inline-flex items-center gap-1 shadow-sm transition">
                             <i class="fa-solid fa-file-csv"></i> Export CSV
                         </a>
                     </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="6" class="py-6 text-center text-slate-400">No samples available for report generation.</td>
+                    <td colspan="6" class="py-6 text-center text-slate-500">No samples available for report generation.</td>
                 </tr>
                 {% endfor %}
             </tbody>

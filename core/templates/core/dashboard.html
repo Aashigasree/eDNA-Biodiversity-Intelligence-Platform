@@ -1,98 +1,78 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Dashboard | eDNA Biodiversity Intelligence Platform{% endblock %}
+{% block title %}Executive Overview | eDNA Intelligence{% endblock %}
 
 {% block content %}
 <!-- Page Header -->
-<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
     <div>
-        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            <i class="fa-solid fa-chart-line text-teal-400"></i> Executive Biodiversity Dashboard
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">Real-time eDNA taxonomy identification, biodiversity metrics, and ecological threat intelligence.</p>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Executive Overview</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Environmental DNA sequence analysis, taxonomic identification, and ecological threat intelligence.</p>
     </div>
 
-    <div class="flex items-center gap-3">
-        <a href="{% url 'upload' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
-            <i class="fa-solid fa-plus"></i> Upload New FASTA
+    <div class="flex items-center gap-2">
+        <a href="{% url 'upload' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium border border-slate-300 shadow-sm transition">
+            <i class="fa-solid fa-upload text-slate-500"></i> Upload FASTA
         </a>
-        <a href="{% url 'load_demo_data' %}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold shadow-md shadow-teal-500/20 transition">
-            <i class="fa-solid fa-arrows-rotate"></i> Load Synthetic Demo
+        <a href="{% url 'load_demo_data' %}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-brand-700 hover:bg-brand-600 text-white text-xs font-medium shadow-sm transition">
+            <i class="fa-solid fa-rotate"></i> Load Demo Data
         </a>
     </div>
 </div>
 
-<!-- 4 Key Metric Cards Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
-    <!-- Card 1: Total Sequences & Samples -->
-    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-5 shadow-lg relative overflow-hidden">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Processed Sequences</p>
-                <h3 class="text-2xl font-black text-white mt-1">{{ total_sequences }} <span class="text-xs font-normal text-slate-400">reads</span></h3>
-                <p class="text-xs text-teal-400 mt-2 font-medium"><i class="fa-solid fa-vial"></i> Across {{ total_samples }} eDNA samples</p>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 text-xl">
-                <i class="fa-solid fa-dna"></i>
-            </div>
+<!-- 4 Restrained Overview Blocks -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <!-- Block 1: Processed Sequences -->
+    <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Processed Sequences</span>
+        <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-2xl font-bold text-slate-900 font-mono">{{ total_sequences }}</span>
+            <span class="text-xs text-slate-500">reads</span>
         </div>
+        <p class="text-xs text-slate-600 mt-2 font-medium">Across {{ total_samples }} eDNA samples</p>
     </div>
 
-    <!-- Card 2: Species Identified -->
-    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-5 shadow-lg relative overflow-hidden">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Species Identified</p>
-                <h3 class="text-2xl font-black text-white mt-1">{{ total_taxa }} <span class="text-xs font-normal text-slate-400">taxa</span></h3>
-                <p class="text-xs text-cyan-400 mt-2 font-medium"><i class="fa-solid fa-check-double"></i> Defensible taxonomy identity</p>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl">
-                <i class="fa-solid fa-fish"></i>
-            </div>
+    <!-- Block 2: Identified Taxa -->
+    <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Species Identified</span>
+        <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-2xl font-bold text-brand-700 font-mono">{{ total_taxa }}</span>
+            <span class="text-xs text-slate-500">taxa</span>
         </div>
+        <p class="text-xs text-slate-600 mt-2 font-medium">Defensible taxonomic assignment</p>
     </div>
 
-    <!-- Card 3: eDNA Biodiversity Score -->
-    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-5 shadow-lg relative overflow-hidden">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">eDNA Biodiversity Score</p>
-                <h3 class="text-2xl font-black text-emerald-400 mt-1">{{ avg_bio_score }} <span class="text-xs font-normal text-slate-400">/ 100</span></h3>
-                <p class="text-xs text-slate-400 mt-2 font-medium">Shannon & Simpson Composite</p>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl">
-                <i class="fa-solid fa-leaf"></i>
-            </div>
+    <!-- Block 3: Biodiversity Score -->
+    <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">eDNA Biodiversity Score</span>
+        <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-2xl font-bold text-emerald-800 font-mono">{{ avg_bio_score }}</span>
+            <span class="text-xs text-slate-500">/ 100</span>
         </div>
+        <p class="text-xs text-slate-600 mt-2 font-medium">Shannon & Simpson composite index</p>
     </div>
 
-    <!-- Card 4: Threat Alerts -->
-    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-5 shadow-lg relative overflow-hidden">
-        <div class="flex items-center justify-between">
-            <div>
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Threat & Contamination</p>
-                <h3 class="text-2xl font-black text-amber-400 mt-1">{{ threats_count }} <span class="text-xs font-normal text-slate-400">alerts</span></h3>
-                <p class="text-xs text-rose-400 mt-2 font-medium"><i class="fa-solid fa-triangle-exclamation"></i> {{ high_priority_unknowns }} High Priority Unknowns</p>
-            </div>
-            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl">
-                <i class="fa-solid fa-shield-virus"></i>
-            </div>
+    <!-- Block 4: Active Alerts -->
+    <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Active Alerts</span>
+        <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-2xl font-bold text-amber-700 font-mono">{{ threats_count }}</span>
+            <span class="text-xs text-slate-500">ecological/QC</span>
         </div>
+        <p class="text-xs text-slate-600 mt-2 font-medium">{{ high_priority_unknowns }} High Priority Unknowns</p>
     </div>
 </div>
 
-<!-- Main Content Layout: Chart + Recent Threats -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
-    <!-- Left 2 Cols: Taxonomic Abundance Chart -->
-    <div class="lg:col-span-2 bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-lg">
-        <div class="flex items-center justify-between mb-6">
+<!-- Main Section: Abundance Chart & Active Threats Log -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+    <!-- Chart Column -->
+    <div class="lg:col-span-2 bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
             <div>
-                <h2 class="text-base font-bold text-white flex items-center gap-2">
-                    <i class="fa-solid fa-chart-pie text-teal-400"></i> Species Relative Abundance Breakdown
-                </h2>
-                <p class="text-xs text-slate-400">Distribution of read counts across identified reference taxa.</p>
+                <h2 class="text-sm font-bold text-slate-900">Species Relative Abundance</h2>
+                <p class="text-xs text-slate-500">Distribution of sequence reads across identified taxa.</p>
             </div>
-            <span class="text-xs font-mono text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded border border-teal-500/30">K-mer Alignment Engine</span>
+            <span class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded">K-mer Alignment</span>
         </div>
 
         <div class="h-64 flex items-center justify-center">
@@ -100,91 +80,93 @@
         </div>
     </div>
 
-    <!-- Right Col: Active Threats List -->
-    <div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-lg">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-triangle-exclamation text-amber-400"></i> Active Ecological Alerts
-            </h2>
-            <a href="{% url 'threats' %}" class="text-xs text-teal-400 hover:underline">View All</a>
+    <!-- Active Threats Column -->
+    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3 border-b border-slate-100 pb-3">
+            <h2 class="text-sm font-bold text-slate-900">Active Ecological & QC Alerts</h2>
+            <a href="{% url 'threats' %}" class="text-xs text-brand-700 hover:underline font-medium">View All</a>
         </div>
 
-        <div class="space-y-3">
+        <div class="space-y-2.5">
             {% for t in recent_threats %}
-            <div class="p-3 rounded-lg border text-xs bg-slate-900/60 {% if t.severity == 'HIGH' %}border-rose-500/40 text-rose-300{% else %}border-amber-500/40 text-amber-300{% endif %}">
+            <div class="p-3 rounded border text-xs {% if t.severity == 'HIGH' %}bg-red-50/50 border-red-200 text-red-900{% else %}bg-amber-50/50 border-amber-200 text-amber-900{% endif %}">
                 <div class="flex items-center justify-between mb-1">
-                    <span class="font-bold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded {% if t.severity == 'HIGH' %}bg-rose-500/20 text-rose-300{% else %}bg-amber-500/20 text-amber-300{% endif %}">
-                        {{ t.severity }} SEVERITY
+                    <span class="font-semibold uppercase tracking-wider text-[10px] px-1.5 py-0.5 rounded {% if t.severity == 'HIGH' %}bg-red-100 text-red-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+                        {{ t.severity }}
                     </span>
-                    <span class="text-[10px] text-slate-400">{{ t.sample.sample_name }}</span>
+                    <span class="text-[10px] text-slate-500">{{ t.sample.sample_name }}</span>
                 </div>
-                <h4 class="font-bold text-slate-200 mt-1">{{ t.threat_type }}</h4>
-                <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">{{ t.details }}</p>
+                <h4 class="font-bold text-slate-800">{{ t.threat_type }}</h4>
+                <p class="text-[11px] text-slate-600 mt-1 line-clamp-2 leading-relaxed">{{ t.details }}</p>
             </div>
             {% empty %}
-            <p class="text-xs text-slate-400 py-4 text-center">No active threat alerts detected.</p>
+            <p class="text-xs text-slate-500 py-6 text-center">No active threat alerts logged.</p>
             {% endfor %}
         </div>
     </div>
 </div>
 
-<!-- Bottom Row: Recent eDNA Samples Table -->
-<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-lg">
-    <div class="flex items-center justify-between mb-4">
+<!-- Sample Overview Table -->
+<div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+    <div class="flex items-center justify-between mb-3 border-b border-slate-100 pb-3">
         <div>
-            <h2 class="text-base font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-layer-group text-teal-400"></i> Analyzed eDNA Samples
-            </h2>
-            <p class="text-xs text-slate-400">Recent eDNA datasets parsed with Biopython quality filtering and SHA-256 integrity check.</p>
+            <h2 class="text-sm font-bold text-slate-900">Sample Overview</h2>
+            <p class="text-xs text-slate-500">Registry of processed eDNA datasets and quality statistics.</p>
         </div>
-        <a href="{% url 'samples_list' %}" class="text-xs text-teal-400 hover:underline">View All Samples</a>
+        <a href="{% url 'samples_list' %}" class="text-xs text-brand-700 hover:underline font-medium">View All Samples</a>
     </div>
 
     <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-700">
+        <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
                 <tr>
-                    <th class="py-3 px-4">Sample Name</th>
-                    <th class="py-3 px-4">Type</th>
-                    <th class="py-3 px-4">Location</th>
-                    <th class="py-3 px-4">Raw / Filtered Reads</th>
-                    <th class="py-3 px-4">Avg Length</th>
-                    <th class="py-3 px-4">GC Content</th>
-                    <th class="py-3 px-4">Biodiversity Score</th>
-                    <th class="py-3 px-4 text-right">Actions</th>
+                    <th class="py-2.5 px-3 font-semibold">Sample Name</th>
+                    <th class="py-2.5 px-3 font-semibold">Sample Type</th>
+                    <th class="py-2.5 px-3 font-semibold">Location</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Reads</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">GC %</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Richness</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Score</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800">
+            <tbody class="divide-y divide-slate-100">
                 {% for s in samples %}
-                <tr class="hover:bg-slate-800/40 transition">
-                    <td class="py-3 px-4 font-semibold text-white">
-                        <a href="{% url 'sample_detail' s.id %}" class="hover:text-teal-400 transition">{{ s.sample_name }}</a>
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-2.5 px-3 font-bold text-slate-900">
+                        <a href="{% url 'sample_detail' s.id %}" class="hover:text-brand-700 transition">{{ s.sample_name }}</a>
                     </td>
-                    <td class="py-3 px-4">
-                        <span class="px-2 py-1 rounded-full text-[10px] font-medium bg-teal-500/10 text-teal-300 border border-teal-500/30">
+                    <td class="py-2.5 px-3">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200">
                             {{ s.sample_type }}
                         </span>
                     </td>
-                    <td class="py-3 px-4 text-slate-400">{{ s.location_name }}</td>
-                    <td class="py-3 px-4 font-mono">{{ s.raw_sequence_count }} / {{ s.filtered_sequence_count }}</td>
-                    <td class="py-3 px-4 font-mono">{{ s.avg_length|floatformat:1 }} bp</td>
-                    <td class="py-3 px-4 font-mono">{{ s.gc_content_pct|floatformat:1 }}%</td>
-                    <td class="py-3 px-4 font-bold text-emerald-400 font-mono">
+                    <td class="py-2.5 px-3 text-slate-600">{{ s.location_name }}</td>
+                    <td class="py-2.5 px-3 text-right font-mono text-slate-900">{{ s.filtered_sequence_count }}</td>
+                    <td class="py-2.5 px-3 text-right font-mono text-slate-600">{{ s.gc_content_pct|floatformat:1 }}%</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">
                         {% if s.biodiversity %}
-                            {{ s.biodiversity.biodiversity_score|floatformat:1 }} / 100
+                            {{ s.biodiversity.richness }}
+                        {% else %}
+                            0
+                        {% endif %}
+                    </td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-brand-700">
+                        {% if s.biodiversity %}
+                            {{ s.biodiversity.biodiversity_score|floatformat:1 }}
                         {% else %}
                             N/A
                         {% endif %}
                     </td>
-                    <td class="py-3 px-4 text-right space-x-2">
-                        <a href="{% url 'sample_detail' s.id %}" class="px-2.5 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-[11px]">View</a>
-                        <a href="{% url 'download_pdf' s.id %}" class="px-2.5 py-1 rounded bg-teal-700 hover:bg-teal-600 text-white text-[11px]"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+                    <td class="py-2.5 px-3 text-right space-x-1.5">
+                        <a href="{% url 'sample_detail' s.id %}" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-medium transition">View</a>
+                        <a href="{% url 'download_pdf' s.id %}" class="px-2 py-1 rounded bg-brand-700 hover:bg-brand-600 text-white text-[11px] font-medium transition">PDF</a>
                     </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="8" class="py-6 text-center text-slate-400">
-                        No eDNA samples found. Click <strong>"Load Demo Data"</strong> above to ingest demonstration samples.
+                    <td colspan="8" class="py-6 text-center text-slate-500">
+                        No eDNA samples found. Click "Load Demo Data" to ingest demonstration samples.
                     </td>
                 </tr>
                 {% endfor %}
@@ -208,11 +190,11 @@
                 datasets: [{
                     data: data,
                     backgroundColor: [
-                        '#06B6D4', '#0D9488', '#3B82F6', '#6366F1',
-                        '#8B5CF6', '#EC4899', '#F59E0B', '#10B981'
+                        '#176B5B', '#2B6CB0', '#D69E2E', '#319795',
+                        '#805AD5', '#3182CE', '#38A169', '#4A5568'
                     ],
-                    borderWidth: 2,
-                    borderColor: '#1E293B'
+                    borderWidth: 1,
+                    borderColor: '#FFFFFF'
                 }]
             },
             options: {
@@ -221,7 +203,7 @@
                 plugins: {
                     legend: {
                         position: 'right',
-                        labels: { color: '#94A3B8', font: { size: 11 } }
+                        labels: { color: '#475569', font: { size: 11 } }
                     }
                 }
             }

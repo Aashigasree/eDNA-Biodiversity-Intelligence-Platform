@@ -1,81 +1,75 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Threat & Contamination Intelligence | eDNA Biodiversity Intelligence Platform{% endblock %}
+{% block title %}Threats & Quality Control | eDNA Intelligence{% endblock %}
 
 {% block content %}
-<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
     <div>
-        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            <i class="fa-solid fa-shield-virus text-amber-400"></i> Threat & Contamination Detection Dashboard
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">Real-time alerts for invasive alien species, threatened fauna, pathogens, and negative control PCR cross-contamination.</p>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Threats &amp; Quality Control Log</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Automated detection log for invasive alien species, threatened fauna, pathogens, and negative control PCR contamination.</p>
     </div>
 </div>
 
-<!-- Alert Stats Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
-    <div class="bg-navy-800/80 border border-rose-500/40 rounded-xl p-5 shadow-lg flex items-center justify-between">
-        <div>
-            <span class="text-xs font-semibold text-rose-400 uppercase">HIGH Severity Critical Threats</span>
-            <h3 class="text-3xl font-black text-white mt-1">{{ high_count }}</h3>
-            <p class="text-xs text-slate-400 mt-1">Invasive species, endangered fauna, or PCR blank contamination</p>
+<!-- Restrained Alert Severity Counters -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+    <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <span class="text-[11px] font-semibold text-red-700 uppercase tracking-wider block">High Severity Critical Threats</span>
+        <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-2xl font-bold text-slate-900 font-mono">{{ high_count }}</span>
+            <span class="text-xs text-slate-500">alerts</span>
         </div>
-        <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-2xl">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-        </div>
+        <p class="text-xs text-slate-500 mt-1">Invasive species, endangered fauna, or PCR blank contamination</p>
     </div>
 
-    <div class="bg-navy-800/80 border border-amber-500/40 rounded-xl p-5 shadow-lg flex items-center justify-between">
-        <div>
-            <span class="text-xs font-semibold text-amber-400 uppercase">MEDIUM Severity Advisories</span>
-            <h3 class="text-3xl font-black text-white mt-1">{{ med_count }}</h3>
-            <p class="text-xs text-slate-400 mt-1">Vulnerable species or minor cross-sample overlap</p>
+    <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm">
+        <span class="text-[11px] font-semibold text-amber-700 uppercase tracking-wider block">Medium Severity Advisories</span>
+        <div class="mt-2 flex items-baseline justify-between">
+            <span class="text-2xl font-bold text-slate-900 font-mono">{{ med_count }}</span>
+            <span class="text-xs text-slate-500">alerts</span>
         </div>
-        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl">
-            <i class="fa-solid fa-circle-exclamation"></i>
-        </div>
+        <p class="text-xs text-slate-500 mt-1">Vulnerable species or minor cross-sample overlap</p>
     </div>
 </div>
 
-<!-- Threat Alerts Table -->
-<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl">
+<!-- Threat Alerts Log Table -->
+<div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
     <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-700">
+        <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
                 <tr>
-                    <th class="py-3.5 px-4">Severity</th>
-                    <th class="py-3.5 px-4">Threat Category</th>
-                    <th class="py-3.5 px-4">Sample Source</th>
-                    <th class="py-3.5 px-4">Associated Taxon</th>
-                    <th class="py-3.5 px-4">Threat Details & Action Required</th>
+                    <th class="py-2.5 px-3 font-semibold">Severity</th>
+                    <th class="py-2.5 px-3 font-semibold">Threat Category</th>
+                    <th class="py-2.5 px-3 font-semibold">Sample Source</th>
+                    <th class="py-2.5 px-3 font-semibold">Associated Taxon</th>
+                    <th class="py-2.5 px-3 font-semibold">Threat Details &amp; Action Required</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800">
+            <tbody class="divide-y divide-slate-100">
                 {% for t in threats %}
-                <tr class="hover:bg-slate-800/40 transition">
-                    <td class="py-3.5 px-4">
-                        <span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider {% if t.severity == 'HIGH' %}bg-rose-500/20 text-rose-300 border border-rose-500/40{% else %}bg-amber-500/20 text-amber-300 border border-amber-500/40{% endif %}">
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-2.5 px-3">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider {% if t.severity == 'HIGH' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-amber-50 text-amber-700 border border-amber-200{% endif %}">
                             {{ t.severity }}
                         </span>
                     </td>
-                    <td class="py-3.5 px-4 font-bold text-white">{{ t.threat_type }}</td>
-                    <td class="py-3.5 px-4 text-slate-300 font-semibold">
-                        <a href="{% url 'sample_detail' t.sample.id %}" class="hover:text-teal-400 transition">{{ t.sample.sample_name }}</a>
-                        <span class="block text-[10px] text-slate-400">({{ t.sample.sample_type }})</span>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">{{ t.threat_type }}</td>
+                    <td class="py-2.5 px-3 text-slate-800 font-medium">
+                        <a href="{% url 'sample_detail' t.sample.id %}" class="hover:text-brand-700 transition">{{ t.sample.sample_name }}</a>
+                        <span class="block text-[10px] text-slate-500 font-normal">({{ t.sample.sample_type }})</span>
                     </td>
-                    <td class="py-3.5 px-4">
+                    <td class="py-2.5 px-3">
                         {% if t.taxon %}
-                            <span class="italic text-teal-300 font-semibold">{{ t.taxon.scientific_name }}</span>
-                            <span class="block text-[10px] text-slate-400">({{ t.taxon.common_name }})</span>
+                            <span class="italic text-brand-800 font-semibold">{{ t.taxon.scientific_name }}</span>
+                            <span class="block text-[10px] text-slate-500">({{ t.taxon.common_name }})</span>
                         {% else %}
-                            <span class="text-slate-500">General Sample Alert</span>
+                            <span class="text-slate-400 font-normal">General Sample Alert</span>
                         {% endif %}
                     </td>
-                    <td class="py-3.5 px-4 text-slate-300 text-[11px] max-w-md">{{ t.details }}</td>
+                    <td class="py-2.5 px-3 text-slate-600 text-[11px] max-w-md leading-relaxed">{{ t.details }}</td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="5" class="py-6 text-center text-slate-400">No threat or contamination alerts logged.</td>
+                    <td colspan="5" class="py-6 text-center text-slate-500">No threat or contamination alerts logged.</td>
                 </tr>
                 {% endfor %}
             </tbody>

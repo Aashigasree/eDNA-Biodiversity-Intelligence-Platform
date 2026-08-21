@@ -6,27 +6,26 @@
 
 ## 1. Current Project Status
 
-- **Phase**: Complete Working Hackathon Prototype Delivered
-- **Latest Checkpoint**: `edna-checkpoint-02.zip`
+- **Phase**: Complete Working Hackathon Prototype - Global Light Scientific UI/UX Applied
+- **Latest Checkpoint**: `edna-checkpoint-05.zip`
 - **Final Archive**: `edna-biodiversity-prototype-final.zip`
-- **Status Summary**: End-to-end eDNA platform fully built, migrated, tested, and verified. Includes Biopython QC sequence parser, SHA-256 validation, K-mer taxonomic identification, evidence-based explainable confidence scoring, unknown sequence intelligence, real mathematical biodiversity index calculations (Richness, Shannon, Simpson, Pielou's Evenness), invasive/threatened/contamination alerts, Leaflet map, Chart.js visualizations, and ReportLab PDF/CSV exporter.
+- **Status Summary**: End-to-end eDNA platform fully built, migrated, tested, and verified. Applied global light scientific UI design system across all 10 page templates with high WCAG AA contrast (`#172033` primary text, `#475569` body, `#176B5B` forest green brand accents, `#F5F7F4` off-white background, `#FFFFFF` cards with `#E2E8F0` borders). All 12 Django routes, PDF reports, and CSV exports verified.
 
 ---
 
 ## 2. Completed Features
 
+- [x] **Global UI Contrast & Light Scientific Redesign**: Converted all templates (`base.html`, `dashboard.html`, `upload.html`, `samples_list.html`, `sample_detail.html`, `taxonomy.html`, `unknowns.html`, `biodiversity.html`, `threats.html`, `map.html`, `reports.html`, `methodology.html`) to high-contrast academic research observatory styling.
+- [x] **Centralized Abundance Parsing**: Implemented `extract_abundance(record_description)` in `core/services/qc_engine.py` across upload and demo pipelines.
+- [x] **Threat Alert Aggregation**: Aggregated duplicate per-read threat alerts in `core/services/threat_engine.py` into a single summary alert per unique taxon/threat_type with total detected read counts.
 - [x] **Dataset Management & QC**: FASTA/FASTQ parsing via Biopython, DNA base validation, min-length filtering, SHA-256 checksums, GC content %, before/after QC stats.
 - [x] **Taxonomic Identification**: K-mer cosine vector similarity matching against local reference database (`data/reference/`).
 - [x] **Evidence-Based Confidence ⭐**: Explainable confidence score formula based on similarity, coverage, read abundance, and reference quality. Determines Maximum Defensible Rank (Species, Genus, Family, Unclassified) with text rationale.
 - [x] **Unknown DNA Intelligence ⭐**: Classifies unassigned sequences, computes divergence to nearest match, assigns priority ranks (HIGH, MEDIUM, LOW), and logs rationale.
 - [x] **Mathematical Biodiversity Engine**: Calculates real species richness ($S$), Shannon entropy ($H'$), Simpson dominance ($1-D$), Pielou's evenness ($J'$), relative abundance, and deterministic composite eDNA Biodiversity Score (0-100).
 - [x] **Threat & Contamination Intelligence ⭐**: Flags invasive species, threatened fauna, waterborne pathogens, and negative control PCR cross-contamination.
-- [x] **Scientific Dashboard**: Key metric cards, Chart.js species abundance donut chart, recent threat alerts list, recent samples library.
-- [x] **Geospatial Leaflet Map**: Interactive map displaying sample locations (Himalayan Headwater, Urban Wetland, Field Base Blank) color-coded by biodiversity score and threat levels.
 - [x] **Publication-Quality Reports**: ReportLab PDF generator and raw CSV exporter.
-- [x] **Synthetic Demo Data**: Generator for `sample_A.fasta` (Pristine River), `sample_B.fasta` (Invasive Lake), `negative_control.fasta` (Field Blank), `metadata.csv`, `reference_sequences.fasta`, `taxonomy.csv`, and `species_intelligence.csv`.
-- [x] **One-Click Demo Loading**: "Load Demo Data" button triggers instant pipeline run across all demo datasets.
-- [x] **Checkpoints & Archive**: Saved `checkpoints/edna-checkpoint-01.zip`, `checkpoints/edna-checkpoint-02.zip`, and `edna-biodiversity-prototype-final.zip`.
+- [x] **Checkpoints & Archive**: Saved `checkpoints/edna-checkpoint-01.zip`, `checkpoints/edna-checkpoint-02.zip`, `checkpoints/edna-checkpoint-03.zip`, `checkpoints/edna-checkpoint-04.zip`, `checkpoints/edna-checkpoint-05.zip`, and `edna-biodiversity-prototype-final.zip`.
 
 ---
 

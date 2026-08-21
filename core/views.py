@@ -9,7 +9,7 @@ from core.models import (
 )
 from core.services.demo_generator import run_demo_setup
 from core.services.report_engine import generate_sample_pdf_report, generate_sample_csv_report
-from core.services.qc_engine import process_sequence_file, calculate_sha256
+from core.services.qc_engine import process_sequence_file, calculate_sha256, extract_abundance
 from core.services.taxonomy_engine import identify_sequence_taxonomy
 from core.services.confidence_engine import calculate_explainable_confidence
 from core.services.unknowns_engine import evaluate_unknown_priority
@@ -109,7 +109,7 @@ def upload_view(request):
             for rec in qc_res['records']:
                 seq = rec['sequence']
                 header = rec['id']
-                abundance = 1
+                abundance = extract_abundance(rec['description'])
                 tax_res = identify_sequence_taxonomy(seq, ref_taxa)
                 
                 if tax_res['is_known']:

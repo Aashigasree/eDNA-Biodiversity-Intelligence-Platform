@@ -69,7 +69,7 @@ def generate_sample_pdf_report(sample):
     story.append(Paragraph("eDNA Biodiversity Analysis Report", title_style))
     story.append(Paragraph(f"Sample: {sample.sample_name} | Location: {sample.location_name}", subtitle_style))
     story.append(Spacer(1, 10))
-    story.append(Paragraph("SYNTHETIC DEMONSTRATION DATA — FOR HACKATHON EVALUATION ONLY", badge_style))
+    story.append(Paragraph("SYNTHETIC DEMONSTRATION DATA", badge_style))
     story.append(Spacer(1, 15))
     story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor('#CBD5E1'), spaceAfter=15))
 

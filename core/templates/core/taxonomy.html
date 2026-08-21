@@ -1,58 +1,56 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Taxonomy Explorer | eDNA Biodiversity Intelligence Platform{% endblock %}
+{% block title %}Taxonomy Library | eDNA Intelligence{% endblock %}
 
 {% block content %}
-<div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
     <div>
-        <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-3">
-            <i class="fa-solid fa-sitemap text-teal-400"></i> Local Reference Taxonomy Database
-        </h1>
-        <p class="text-sm text-slate-400 mt-1">Local reference genome library for 12S/16S mitochondrial eDNA sequence alignment.</p>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight">Reference Taxonomy Library</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Reference sequence database for 12S/16S mitochondrial eDNA taxonomic alignment.</p>
     </div>
 </div>
 
-<div class="bg-navy-800/80 border border-slate-700/60 rounded-xl p-6 shadow-xl">
+<div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
     <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-900/80 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-700">
+        <table class="w-full text-left text-xs text-slate-700">
+            <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
                 <tr>
-                    <th class="py-3.5 px-4">Taxon ID / Scientific Name</th>
-                    <th class="py-3.5 px-4">Common Name</th>
-                    <th class="py-3.5 px-4">Rank</th>
-                    <th class="py-3.5 px-4">Lineage (Kingdom > Class > Family)</th>
-                    <th class="py-3.5 px-4">IUCN / Ecological Status</th>
-                    <th class="py-3.5 px-4">Detected Abundance</th>
-                    <th class="py-3.5 px-4">Avg Confidence</th>
+                    <th class="py-2.5 px-3 font-semibold">Taxon ID / Scientific Name</th>
+                    <th class="py-2.5 px-3 font-semibold">Common Name</th>
+                    <th class="py-2.5 px-3 font-semibold">Rank</th>
+                    <th class="py-2.5 px-3 font-semibold">Lineage (Kingdom &gt; Class &gt; Family)</th>
+                    <th class="py-2.5 px-3 font-semibold">IUCN Status</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Detected Abundance</th>
+                    <th class="py-2.5 px-3 font-semibold text-right">Avg Confidence</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800">
+            <tbody class="divide-y divide-slate-100">
                 {% for item in taxa_stats %}
-                <tr class="hover:bg-slate-800/40 transition">
-                    <td class="py-3.5 px-4 font-bold text-white">
-                        <span class="italic text-teal-300">{{ item.taxon.scientific_name }}</span>
-                        <span class="block text-[10px] font-mono text-slate-500">[{{ item.taxon.taxon_id }}]</span>
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="py-2.5 px-3 font-bold text-slate-900">
+                        <span class="italic text-brand-800">{{ item.taxon.scientific_name }}</span>
+                        <span class="block text-[10px] font-mono font-normal text-slate-500">[{{ item.taxon.taxon_id }}]</span>
                     </td>
-                    <td class="py-3.5 px-4 text-slate-300">{{ item.taxon.common_name }}</td>
-                    <td class="py-3.5 px-4 font-mono uppercase text-[10px] text-slate-400">{{ item.taxon.rank }}</td>
-                    <td class="py-3.5 px-4 text-slate-400">
+                    <td class="py-2.5 px-3 text-slate-700 font-medium">{{ item.taxon.common_name }}</td>
+                    <td class="py-2.5 px-3 font-mono uppercase text-[10px] text-slate-500">{{ item.taxon.rank }}</td>
+                    <td class="py-2.5 px-3 text-slate-600">
                         {{ item.taxon.kingdom }} &gt; {{ item.taxon.class_name }} &gt; {{ item.taxon.family }}
                     </td>
-                    <td class="py-3.5 px-4">
+                    <td class="py-2.5 px-3">
                         {% if item.intel %}
-                            <span class="px-2.5 py-1 rounded text-[10px] font-bold {% if item.intel.is_invasive %}bg-rose-500/20 text-rose-300 border border-rose-500/40{% elif item.intel.is_threatened %}bg-amber-500/20 text-amber-300 border border-amber-500/40{% elif item.intel.is_contaminant %}bg-purple-500/20 text-purple-300 border border-purple-500/40{% else %}bg-teal-500/20 text-teal-300 border border-teal-500/40{% endif %}">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-medium {% if item.intel.is_invasive %}bg-red-50 text-red-700 border border-red-200{% elif item.intel.is_threatened %}bg-amber-50 text-amber-800 border border-amber-200{% elif item.intel.is_contaminant %}bg-purple-50 text-purple-700 border border-purple-200{% else %}bg-slate-100 text-slate-700 border border-slate-200{% endif %}">
                                 {{ item.intel.iucn_status }}
                             </span>
                         {% else %}
-                            <span class="text-slate-500">Native / Unflagged</span>
+                            <span class="text-slate-500">Unflagged</span>
                         {% endif %}
                     </td>
-                    <td class="py-3.5 px-4 font-mono font-bold text-cyan-400">{{ item.abundance }} reads</td>
-                    <td class="py-3.5 px-4 font-mono font-bold text-emerald-400">{{ item.avg_confidence|floatformat:1 }}%</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-slate-900">{{ item.abundance }} reads</td>
+                    <td class="py-2.5 px-3 text-right font-mono font-bold text-brand-700">{{ item.avg_confidence|floatformat:1 }}%</td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="7" class="py-6 text-center text-slate-400">No reference taxonomy records found.</td>
+                    <td colspan="7" class="py-6 text-center text-slate-500">No reference taxonomy records found.</td>
                 </tr>
                 {% endfor %}
             </tbody>

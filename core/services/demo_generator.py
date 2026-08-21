@@ -5,7 +5,7 @@ from core.models import (
     Project, Sample, ReferenceTaxon, SpeciesIntelligence,
     TaxonomicAssignment, UnknownDNA, BiodiversityAnalysis, ThreatAlert
 )
-from core.services.qc_engine import process_sequence_file, calculate_sha256
+from core.services.qc_engine import process_sequence_file, calculate_sha256, extract_abundance
 from core.services.taxonomy_engine import identify_sequence_taxonomy
 from core.services.confidence_engine import calculate_explainable_confidence
 from core.services.unknowns_engine import evaluate_unknown_priority
@@ -146,13 +146,7 @@ def run_demo_setup():
         for rec in records:
             seq = rec['sequence']
             header = rec['id']
-            # Abundance simulation from record header or default
-            abundance = 1
-            if "count=" in rec['description']:
-                try:
-                    abundance = int(rec['description'].split("count=")[1].split()[0])
-                except:
-                    abundance = 1
+            abundance = extract_abundance(rec['description'])
 
             tax_res = identify_sequence_taxonomy(seq, ref_taxa_list)
 

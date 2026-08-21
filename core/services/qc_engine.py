@@ -1,12 +1,38 @@
 import hashlib
+import re
 from Bio import SeqIO
 from io import StringIO
+
+def extract_abundance(record_description):
+    """
+    Extract abundance from FASTA header metadata.
+    Example:
+        seq_0136_unknown_novel|count=10 -> 10
+
+    If no valid count metadata exists, return 1.
+    """
+    if not record_description:
+        return 1
+
+    match = re.search(
+        r'(?:^|\|)\s*count=(\d+)(?:\s|$|\|)',
+        record_description,
+        re.IGNORECASE
+    )
+
+    if match:
+        try:
+            return max(1, int(match.group(1)))
+        except (TypeError, ValueError):
+            pass
+
+    return 1
 
 def calculate_sha256(file_bytes):
     return hashlib.sha256(file_bytes).hexdigest()
 
 def validate_dna_sequence(sequence):
-    valid_chars = set("ACGTNACGTN")
+    valid_chars = set("ACGTN")
     return all(c.upper() in valid_chars for c in sequence)
 
 def calculate_gc_content(sequence):
@@ -36,7 +62,7 @@ def process_sequence_file(file_content_str, file_format="FASTA"):
         total_raw_count += 1
         seq_str = str(record.seq).upper()
         
-        # DNA Character Validation & Min Length Filter (>= 50 bp)
+        # DNA Character Validation & Min Length Filter (>= 30 bp)
         if not validate_dna_sequence(seq_str) or len(seq_str) < 30:
             invalid_count += 1
             continue
